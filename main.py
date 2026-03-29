@@ -1,5 +1,6 @@
 from data_cleaning import clean_heartrate_data
 from statistical import average, median, range
+import statistics as stats
         
 
 def run(file: str):
@@ -27,6 +28,7 @@ def run(file: str):
     avg_of_data = average(cleaned_list)
     median_of_data = median(cleaned_list)
     range_of_data = range(cleaned_list)
+    variance_of_data = round(stats.variance(cleaned_list), 2)
 
     # print out your data quality measure to the console
     print (f"file: {file}")
@@ -35,7 +37,8 @@ def run(file: str):
     # print out your descriptive statistics to the console
     print(f"Average heart rate: {avg_of_data:.2f}")
     print(f"Median heart rate: {median_of_data:.2f}")
-    print(f"Range of heart rate: {range_of_data:.2f}\n")
+    print(f"Range of heart rate: {range_of_data:.2f}")
+    print(f"Variance of heart rate: {variance_of_data:.2f}\n")
 
 
 if __name__ == "__main__":
